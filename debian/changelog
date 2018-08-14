@@ -1,4 +1,4 @@
-gnome-disk-utility (3.29.90-1) UNRELEASED; urgency=medium
+gnome-disk-utility (3.29.90-1) experimental; urgency=medium
 
   * New upstream release
   * debian/control*, gbp.conf: Update for experimental (3.29 series)
