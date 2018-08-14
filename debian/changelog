@@ -2,6 +2,7 @@ gnome-disk-utility (3.29.90-1) UNRELEASED; urgency=medium
 
   * New upstream release
   * debian/control*, gbp.conf: Update for experimental (3.29 series)
+  * Stanrdards-Version → 4.2.0 - no changes required.
 
  -- Andrea Azzarone <andrea.azzarone@canonical.com>  Tue, 14 Aug 2018 11:53:14 +0300
 
