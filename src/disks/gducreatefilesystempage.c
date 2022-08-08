@@ -177,6 +177,7 @@ gdu_create_filesystem_page_new (UDisksClient *client, UDisksDrive *drive)
 {
   GduCreateFilesystemPage *page;
   GduCreateFilesystemPagePrivate *priv;
+  gchar *missing_util = NULL;
 
   page = g_object_new (GDU_TYPE_CREATE_FILESYSTEM_PAGE, NULL);
   priv = gdu_create_filesystem_page_get_instance_private (page);
@@ -193,20 +194,44 @@ gdu_create_filesystem_page_new (UDisksClient *client, UDisksDrive *drive)
   if (drive != NULL && udisks_drive_get_removable (drive))
     {
       /* default FAT for flash and disks/media smaller than 20G (assumed to be flash cards) */
-      if (gdu_utils_is_flash (drive) ||
+      if (gdu_utils_can_format (client, "vfat", FALSE, NULL) &&
+          (gdu_utils_is_flash (drive) ||
           udisks_drive_get_size (drive) < 20UL * 1000UL*1000UL*1000UL ||
-          !gdu_utils_is_ntfs_available (client)
+          !gdu_utils_can_format (client, "ntfs", FALSE, NULL))
           )
         {
           gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (priv->all_radiobutton), TRUE);
         }
-      else
+      else if (gdu_utils_can_format (client, "ntfs", FALSE, NULL))
         {
           gtk_toggle_button_set_active (GTK_TOGGLE_BUTTON (priv->windows_radiobutton), TRUE);
         }
     }
 
-  gtk_widget_set_sensitive (GTK_WIDGET (priv->windows_radiobutton), gdu_utils_is_ntfs_available (client));
+
+  if (!gdu_utils_can_format (client, "ntfs", FALSE, &missing_util))
+    {
+      gchar *s;
+
+      gtk_widget_set_sensitive (GTK_WIDGET (priv->windows_radiobutton), FALSE);
+      s = g_strdup_printf (_("The utility %s is missing."), missing_util);
+      gtk_widget_set_tooltip_text (GTK_WIDGET (priv->windows_radiobutton), s);
+
+      g_free (s);
+    }
+  g_free (missing_util);
+
+  if (!gdu_utils_can_format (client, "vfat", FALSE, &missing_util))
+    {
+      gchar *s;
+
+      gtk_widget_set_sensitive (GTK_WIDGET (priv->all_radiobutton), FALSE);
+      s = g_strdup_printf (_("The utility %s is missing."), missing_util);
+      gtk_widget_set_tooltip_text (GTK_WIDGET (priv->all_radiobutton), s);
+
+      g_free (s);
+    }
+  g_free (missing_util);
 
   return page;
 }
