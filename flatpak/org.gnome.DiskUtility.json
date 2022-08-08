@@ -12,11 +12,13 @@
         "--device=dri",
         "--env=DCONF_USER_CONFIG_DIR=.config/dconf",
         "--filesystem=host",
+        "--own-name=org.gnome.Disks.NotificationMonitor",
         "--share=ipc",
         "--socket=session-bus",
         "--socket=system-bus",
         "--socket=wayland",
-        "--socket=x11",
+        "--socket=fallback-x11",
+        "--talk-name=org.freedesktop.Notifications",
         "--env=G_ENABLE_DIAGNOSTIC=1"
     ],
     "build-options" : {
@@ -197,7 +199,7 @@
             "sources" : [
                 {
                     "type" : "archive",
-                    "url" : "https://people.redhat.com/~dhowells/keyutils/keyutils-1.6.1.tar.bz2",
+                    "url" : "https://src.fedoraproject.org/repo/pkgs/keyutils/keyutils-1.6.1.tar.bz2/sha512/ea6e20b2594234c7f51581eef2b8fd19c109fa9eacaaef8dfbb4f237bd1d6fdf071ec23b4ff334cb22a46461d09d17cf499987fd1f00e66f27506888876961e1/keyutils-1.6.1.tar.bz2",
                     "sha256" : "c8b15722ae51d95b9ad76cc6d49a4c2cc19b0c60f72f61fb9bf43eea7cbd64ce"
                 }
             ]
@@ -336,7 +338,25 @@
             "sources" : [
                 {
                     "type" : "git",
-                    "url" : "https://github.com/storaged-project/udisks.git"
+                    "url" : "https://github.com/storaged-project/udisks.git",
+                    "tag": "udisks-2.9.4"
+                }
+            ]
+        },
+        {
+            "name" : "libnotify",
+            "buildsystem" : "meson",
+            "config-opts" : [
+                "-Dtests=false",
+                "-Dintrospection=disabled",
+                "-Dman=false",
+                "-Dgtk_doc=false",
+                "-Ddocbook_docs=disabled"
+            ],
+            "sources" : [
+                {
+                    "type" : "git",
+                    "url" : "https://gitlab.gnome.org/GNOME/libnotify.git"
                 }
             ]
         },

@@ -3,18 +3,16 @@ set -euo pipefail
 
 DRY="${DRY:-0}"
 KEYNAME="${KEYNAME:-id_gnome}"
-USERNAME="${USERNAME:-kailueke}"
+GNOMEUSERNAME="${GNOMEUSERNAME:-kailueke}"
 KEY="${HOME}/.ssh/${KEYNAME}"
 
 ARG="${1-}"
 if [ "${ARG}" = "" ] || [ "${ARG}" = "-h" ] || [ "${ARG}" = "--help" ]; then
-  echo "Usage: [USERNAME=mygnomeuser] [KEYNAME=id_rsa] [DRY=1] $0 VERSION"
+  echo "Usage: [GNOMEUSERNAME=mygnomeuser] [KEYNAME=id_rsa] [DRY=1] $0 VERSION"
   echo "Pulls the current branch, generates the NEWS entries, bumps meson version,"
   echo "then tags and pushes the commit and uploads the tar ball"
   exit 1
 fi
-
-git pull
 
 if ! echo "${ARG}" | grep "\." -q; then
   echo "No minor version given"
@@ -33,7 +31,14 @@ if [ "${BRANCH}" != "master" ] && [ "${BRANCH}" != "gnome-${MAJOR}" ]; then
 fi
 
 REMOTE=$(git remote -v | grep "ssh://git@gitlab.gnome.org" | grep -m 1 push | cut -f 1)
+
+git pull "${REMOTE}" "${BRANCH}"
+
 LAST_TAG=$(git describe --tags --abbrev=0)
+if [ "${LAST_TAG}" = "${ARG}" ]; then
+  echo "Last tag is ${ARG}"
+  exit 1
+fi
 
 {
   DATE=$(LC_ALL=C date '+%B %d, %Y')
@@ -41,13 +46,15 @@ LAST_TAG=$(git describe --tags --abbrev=0)
   echo "${HEADER}"
   echo "${HEADER}" | tr '[:print:]' '='
   echo
-  git shortlog "${LAST_TAG}..HEAD" -- ':!po/*.po' | sed 's/ ([0-9]*):$/:/' | sed 's/^ [ ]*/ \* /'
-  echo "Updated translations:"
-  {
-    echo -n ' * '
-    git log "${LAST_TAG}..HEAD" --pretty=format:%an --name-only  -- po/*.po | sed -e :a -e '$!N;s|\npo/\(.*\)\.po| \(\1\)|;ta' | sort -u | sed '$!N;s/^\n//' | python3 -c 'print(", ".join(open("/dev/stdin").read().strip().split("\n")))'
-  } | fold -s -w 75 | sed -e '2,$s/^/   /' | sed -e 's/[[:space:]]*$//'
-  echo
+  git shortlog "${LAST_TAG}..HEAD" -- ':!po/*.po' ':!release' | sed 's/ ([0-9]*):$/:/' | sed 's/^ [ ]*/ \* /'
+  if [ "$(git log "${LAST_TAG}..HEAD"   -- po/*.po)" != "" ]; then
+    echo "Updated translations:"
+    {
+      echo -n ' * '
+      git log "${LAST_TAG}..HEAD" --pretty=format:%an --name-only  -- po/*.po | sed -e :a -e '$!N;s|\npo/\(.*\)\.po| \(\1\)|;ta' | sort -u | sed '$!N;s/^\n//' | python3 -c 'print(", ".join(open("/dev/stdin").read().strip().split("\n")))'
+    } | fold -s -w 75 | sed -e '2,$s/^/   /' | sed -e 's/[[:space:]]*$//'
+    echo
+  fi
 } | {
   if [ "${DRY}" = "0" ]; then
     cat - NEWS | sponge NEWS
@@ -74,8 +81,8 @@ if [ "${DRY}" = "0" ]; then
   ninja -C builddir dist
   git push "${REMOTE}"
   git push "${REMOTE}" "${ARG}"
-  scp -i "${KEY}" "${PWD}/builddir/meson-dist/gnome-disk-utility-${ARG}.tar.xz"  "${USERNAME}@master.gnome.org:"
-  ssh -i "${KEY}"  "${USERNAME}@master.gnome.org" ftpadmin install "gnome-disk-utility-${ARG}.tar.xz"
+  scp -i "${KEY}" "${PWD}/builddir/meson-dist/gnome-disk-utility-${ARG}.tar.xz"  "${GNOMEUSERNAME}@master.gnome.org:"
+  ssh -i "${KEY}" "${GNOMEUSERNAME}@master.gnome.org" ftpadmin install "gnome-disk-utility-${ARG}.tar.xz"
   echo "Success"
 else
   echo "GNOME Disks ${ARG} (dry run)"
