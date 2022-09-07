@@ -1,3 +1,9 @@
+gnome-disk-utility (43~rc-1) UNRELEASED; urgency=medium
+
+  * New upstream release
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Wed, 07 Sep 2022 10:36:36 -0400
+
 gnome-disk-utility (43~beta-1) unstable; urgency=medium
 
   * New upstream release
