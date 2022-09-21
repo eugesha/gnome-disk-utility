@@ -1,4 +1,4 @@
-gnome-disk-utility (43.0-1ubuntu1) UNRELEASED; urgency=medium
+gnome-disk-utility (43.0-1ubuntu1) kinetic; urgency=medium
 
   * Merge with unstable. Remaining change:
     - Add dont-use-libdvdread.patch:
