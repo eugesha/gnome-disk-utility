@@ -1,3 +1,29 @@
+44.0 - March 17, 2023
+=====================
+
+Kai Lüke:
+ * flatpak: Use popt default branch
+ * flatpak: popt switched to cmake
+
+Updated translations:
+ * Alexander Shopov (bg), Ask Hjorth Larsen (da), Marek Černocký (cs),
+   MohammadSaleh Kamyab (fa), Piotr Drąg (pl), Seong-ho Cho (ko)
+
+44.rc - March 03, 2023
+======================
+
+Kai Lüke:
+ * flatpak: People like to rename branches back and forth
+
+Mohammed Sadiq:
+ * Add .dir-locals
+ * various: Remove GNU Emacs file variables
+
+Updated translations:
+ * Anders Jonsson (sv), Asier Sarasua Garmendia (eu), Aurimas Černius
+   (lt), Balázs Úr (hu), Daniel (es), Matej Urbančič (sl), Philipp Kiemle
+   (de), Sabri Ünal (tr), Марко Костић (sr)
+
 44.beta - February 09, 2023
 ===========================
 

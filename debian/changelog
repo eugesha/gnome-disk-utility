@@ -1,3 +1,9 @@
+gnome-disk-utility (44.0-1) experimental; urgency=medium
+
+  * New upstream release
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Mon, 27 Mar 2023 14:03:46 -0400
+
 gnome-disk-utility (44~beta-0ubuntu1) lunar; urgency=medium
 
   * New upstream release
