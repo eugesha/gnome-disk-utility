@@ -12,3 +12,5 @@ ifeq ($(shell dpkg-vendor --query vendor),Ubuntu)
 execute_after_dh_install:
 	sed -i '/^Categories=/ s/$$/Settings;HardwareSettings;/' debian/gnome-disk-utility/usr/share/applications/*.desktop
 endif
+
+override_dh_gnome_clean:
