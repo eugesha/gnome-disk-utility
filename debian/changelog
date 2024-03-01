@@ -1,3 +1,9 @@
+gnome-disk-utility (46~alpha-1) UNRELEASED; urgency=medium
+
+  * New upstream release
+
+ -- Amin Bandali <bandali@ubuntu.com>  Fri, 01 Mar 2024 01:28:11 -0500
+
 gnome-disk-utility (45.1-1) unstable; urgency=medium
 
   * New upstream release
