@@ -1,6 +1,7 @@
 gnome-disk-utility (46~alpha-1) UNRELEASED; urgency=medium
 
   * New upstream release
+    - appdata: Improve appdata for AppStream 1.0
 
  -- Amin Bandali <bandali@ubuntu.com>  Fri, 01 Mar 2024 01:28:11 -0500
 
