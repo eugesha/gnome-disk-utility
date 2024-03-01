@@ -1,10 +1,10 @@
-gnome-disk-utility (46~alpha-1ubuntu1) UNRELEASED; urgency=medium
+gnome-disk-utility (46~alpha-1ubuntu1) noble; urgency=medium
 
   * Merge with Debian. Remaining change:
     - Add dont-use-libdvdread.patch:
       + Revert commit that depends on libdvdread since it's in universe
 
- -- Amin Bandali <bandali@ubuntu.com>  Fri, 01 Mar 2024 09:23:41 -0500
+ -- Amin Bandali <bandali@ubuntu.com>  Fri, 01 Mar 2024 09:25:05 -0500
 
 gnome-disk-utility (46~alpha-1) unstable; urgency=medium
 
