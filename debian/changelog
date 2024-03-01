@@ -1,9 +1,10 @@
-gnome-disk-utility (46~alpha-1) UNRELEASED; urgency=medium
+gnome-disk-utility (46~alpha-1) unstable; urgency=medium
 
+  * Team upload
   * New upstream release
     - appdata: Improve appdata for AppStream 1.0
 
- -- Amin Bandali <bandali@ubuntu.com>  Fri, 01 Mar 2024 01:28:11 -0500
+ -- Amin Bandali <bandali@ubuntu.com>  Fri, 01 Mar 2024 01:29:40 -0500
 
 gnome-disk-utility (45.1-1) unstable; urgency=medium
 
