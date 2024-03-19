@@ -2,6 +2,7 @@ gnome-disk-utility (46.0-1) UNRELEASED; urgency=medium
 
   * New upstream release
   * debian/control: Update Homepage to the new page on apps.gnome.org
+  * debian/control: Bump minimum required meson to 0.59
 
  -- Amin Bandali <bandali@ubuntu.com>  Tue, 19 Mar 2024 13:52:41 -0400
 
