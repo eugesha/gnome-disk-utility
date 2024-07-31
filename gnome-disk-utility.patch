@@ -1,0 +1,26 @@
+diff -Naur gnome-disk-utility/debian/control gnome-disk-utility.a17/debian/control
+--- gnome-disk-utility/debian/control	2024-07-31 13:34:18.880000000 +0300
++++ gnome-disk-utility.a17/debian/control	2024-07-31 13:33:14.064000000 +0300
+@@ -8,7 +8,6 @@
+ Build-Depends: appstream-util,
+                debhelper (>= 10),
+                docbook-xsl,
+-               gnome-settings-daemon-dev (>= 3.8),
+                intltool,
+                libcanberra-gtk3-dev (>= 0.1),
+                libdvdread-dev (>= 4.2.0),
+diff -Naur gnome-disk-utility/debian/rules gnome-disk-utility.a17/debian/rules
+--- gnome-disk-utility/debian/rules	2024-07-31 13:34:18.880000000 +0300
++++ gnome-disk-utility.a17/debian/rules	2024-07-31 13:33:41.656000000 +0300
+@@ -3,6 +3,11 @@
+ %:
+ 	dh $@
+ 
++override_dh_auto_configure:
++	dh_auto_configure -- \
++		--disable-gsd-plugin \
++		$(CONFFLAGS)
++
+ override_dh_install:
+ 	dh_install
+ 	# when building for Ubuntu, move menu entry from Apps → System Tools
